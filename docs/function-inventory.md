@@ -4,9 +4,9 @@ This snapshot was generated from the Python source tree with the standard-librar
 
 ## Counts
 
-- Python files inspected: 34.
-- Function definitions: 190 total; 111 outside `tests/` (including the two developer tools) and 79 in test files.
-- Test functions: 65. The current unit suite executes all 65.
+- Python files inspected: 35.
+- Function definitions: 191 total; 111 outside `tests/` (including the two developer tools) and 80 in test files.
+- Test functions: 66. The current unit suite executes all 66.
 - Required public harness methods: 7, all present on `interviewer.copilot.Copilot`.
 - API routes present: 12.
 - Browser-level frontend controls tested automatically: 0.
