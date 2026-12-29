@@ -31,6 +31,12 @@ Probe AI is a local-first interview intelligence workspace with a live command c
 
 <p align="center"><sub>Probe AI command centre · candidate workspace · live intelligence network · Probe Penguin</sub></p>
 
+### Animated intelligence network
+
+<p align="center"><img src="assets/animated-intelligence-network.svg" alt="Animated Probe AI intelligence network with moving signal dots connecting evidence, questions, skills, interview, analysis and reporting" width="100%"></p>
+
+<sub>Signal pulses illustrate the workflow connections. They are visual guidance; actual processing remains driven by the application state and backend.</sub>
+
 ## The interview problem
 
 An interviewer may have a resume, a repository link, a role description, and a short meeting slot. Checking claims and choosing useful follow-up questions takes time; repository statistics can also look more conclusive than they are.
