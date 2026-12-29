@@ -96,7 +96,7 @@ def _term_similarity(left, right, trigram_threshold):
 def _tracked_text_paths(cite, repo, source_only=False):
     """Bound the scan and exclude binaries/large files; paths are read from Git, never executed."""
     from .gitio import git
-    code, out = git(cite._repos[repo], "ls-tree", "-r", "--name-only", "main")
+    code, out = git(cite._repos[repo], "ls-tree", "-r", "--name-only", "HEAD")
     if code:
         return []
     allowed = (".py", ".js", ".jsx", ".ts", ".tsx", ".java", ".go", ".rs", ".json", ".html", ".css", ".sql", ".sh")
