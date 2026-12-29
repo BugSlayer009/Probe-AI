@@ -27,9 +27,9 @@ Probe AI is a local-first interview intelligence workspace with a live command c
 
 ## Product preview
 
-<p align="center"><img src="assets/probe-ai-dashboard.webp" alt="Full-resolution Probe AI application dashboard screenshot" width="100%"></p>
+<p align="center"><img src="assets/probe-ai-3d-overview.svg" alt="High-resolution 3D isometric illustration of the Probe AI command centre, candidate context, evidence review, central intelligence network and penguin companion" width="100%"></p>
 
-<p align="center"><sub>Probe AI command centre · candidate workspace · live intelligence network · Probe Penguin</sub></p>
+<p align="center"><sub>3D product overview · candidate workspace · evidence intelligence · Probe Penguin</sub></p>
 
 ### Animated intelligence network
 
