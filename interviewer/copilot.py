@@ -380,8 +380,9 @@ class Copilot(object):
              "threshold": "more than %d month(s) after the listed end month" % H.PERIOD_GRACE_MONTHS,
              "verdict": "date context only; dates and resume periods can be incomplete", "source": "interviewer/heuristics.py"},
             {"name": "Harness ranking points", "raw_value": "supported report fields only",
-             "threshold": "%d overall + %d per project + %d × skill level + %d × job-fit level" %
-                         (H.RANK_POINTS_OVERALL, H.RANK_POINTS_PROJECT, H.RANK_POINTS_SKILL, H.RANK_POINTS_JOB_FIT),
+             "threshold": "%d overall + %d per project + %d × skill level + %d × job-fit level + %d × must-have level; must-have coverage breaks ties first" %
+                         (H.RANK_POINTS_OVERALL, H.RANK_POINTS_PROJECT, H.RANK_POINTS_SKILL, H.RANK_POINTS_JOB_FIT,
+                          H.RANK_POINTS_MUST_HAVE),
              "verdict": "visible ordering aid, not a calibrated hiring score", "source": "interviewer/heuristics.py"},
         ]
         return {
