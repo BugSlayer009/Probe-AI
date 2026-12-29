@@ -1,6 +1,6 @@
 # Requirements traceability
 
-This matrix is based on the user's master prompt and the supplied 62-page build guide. It reflects the current code and the checks actually run; “partial” does not mean the feature is ready for submission.
+This matrix is based on the user's master prompt and the supplied 74-page build guide. It reflects the current code and the checks actually run; “partial” does not mean the feature is ready for submission.
 
 | Requirement group | Current implementation | Status | Evidence / remaining work |
 | --- | --- | --- | --- |
@@ -34,4 +34,4 @@ This matrix is based on the user's master prompt and the supplied 62-page build 
 
 ## Review note
 
-The build guide text extraction found 62 pages in the local PDF. Its central constraints agree with this matrix: evidence must be verified, missing evidence stays unclear, a failed build is not an authorship verdict, all report judgements need source and answer citations when applicable, and the harness validates format rather than truth.
+The attached build guide has 74 pages. A later local copy has the same technical content plus a changed status paragraph; this matrix follows the actual source and harness checks rather than inheriting that paragraph's completion claim. Its central constraints agree with this matrix: evidence must be verified, missing evidence stays unclear, a failed build is not an authorship verdict, all report judgements need source and answer citations when applicable, and the harness validates format rather than truth.
