@@ -11,6 +11,7 @@ RANK_POINTS_OVERALL = 5
 RANK_POINTS_PROJECT = 4
 RANK_POINTS_SKILL = 2
 RANK_POINTS_JOB_FIT = 3
+RANK_POINTS_MUST_HAVE = 2
 CLAIM_MIN_OVERLAP = 3        # distinct meaningful words on one tracked line
 ANSWER_MIN_MATCHES = 3       # distinct repository terms on one tracked source line
 ANSWER_TRIGRAM_THRESHOLD = 0.60  # tolerant spelling match for source terms
