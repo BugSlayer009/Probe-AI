@@ -52,7 +52,7 @@ def check_answer(repo, answer, cite):
     if not answer_terms:
         return []
     lines = []
-    for path in sorted(_tracked_text_paths(cite, repo)):
+    for path in sorted(_tracked_text_paths(cite, repo, source_only=True)):
         for index, line in enumerate(cite.file_lines(repo, path) or [], 1):
             source_terms = sorted(_terms(line))
             matched = 0
@@ -93,12 +93,16 @@ def _term_similarity(left, right, trigram_threshold):
     return score if score >= trigram_threshold else 0.0
 
 
-def _tracked_text_paths(cite, repo):
+def _tracked_text_paths(cite, repo, source_only=False):
     """Bound the scan and exclude binaries/large files; paths are read from Git, never executed."""
     from .gitio import git
     code, out = git(cite._repos[repo], "ls-tree", "-r", "--name-only", "main")
     if code:
         return []
-    allowed = (".py", ".js", ".jsx", ".ts", ".tsx", ".java", ".go", ".rs", ".md", ".json", ".html", ".css", ".sql", ".sh")
-    return [p for p in out.decode("utf-8", "replace").splitlines() if p.lower().endswith(allowed)][:300]
+    allowed = (".py", ".js", ".jsx", ".ts", ".tsx", ".java", ".go", ".rs", ".json", ".html", ".css", ".sql", ".sh")
+    paths = out.decode("utf-8", "replace").splitlines()
+    if not source_only:
+        allowed += (".md",)
+    return [p for p in paths if p.lower().endswith(allowed)
+            and not (source_only and p.lower().startswith("docs/"))][:300]
 
