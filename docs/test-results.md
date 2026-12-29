@@ -2,7 +2,7 @@
 
 ## Latest local checks
 
-- Unit suite: **54 passed**, **0 failed** with Python 3.15.0a7 on Windows 11.
+- Unit suite: **60 passed**, **0 failed** with Python 3.15.0a7 on Windows 11.
 - Harness: all **six starter-kit candidates** in **copilot and ai_only** mode: **12/12 exit 0**, no validator problems, no warnings.
 - Ranking: all six reports built against the same ranking job description; harness exit 0 and every candidate appeared once. The demo script uses placeholder answers, so all six reports were Inconclusive. This confirms formatting and ordering behavior, not hiring accuracy.
 - Reproducibility: two class-mode runs for candidate 01 produced identical brief, suggestions, feedback, notes, and report; exit 0.
@@ -28,6 +28,12 @@ One isolated class-mode candidate-01 run reported:
 This run had no harness time-limit violations. The harness limit is 600 seconds for start and 20 seconds for the other methods. A separate sampled parent-process working set peaked at 23.35 MB; it does not include a complete process-tree peak. The environment reported Windows 11, Python 3.15.0a7, and 8 logical CPUs. This is not the organizer's Linux/T4 environment.
 
 No local language model is loaded, so VRAM use is 0 MB. Docker was not available, so no Docker image, offline container, or T4 measurement is claimed.
+
+## Additional checks added this pass
+
+- Fixed-seed fuzz: **300** bounded Unicode/control-character answer inputs ran through `asked`, `record`, notes and report serialization without exceptions or invalid JSON.
+- Malformed ranking records are ignored deterministically; a regression test reproduces the prior crash and confirms shuffled rows yield the same output.
+- Metamorphic source-matching checks cover case/order/filler changes and a small spelling error. They do not establish semantic accuracy or multilingual equivalence.
 
 ## Not covered
 
