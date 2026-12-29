@@ -19,11 +19,17 @@ Probe AI is a local-first interview intelligence workspace with a live command c
 
 <br>
 
-<img src="assets/interview-room-preview.svg" alt="Illustrative local interview room with fictional Task API data, a transcript, an unverified claim, and a provisional answer signal" width="920">
+<img src="assets/probe-ai-dashboard.webp" alt="Probe AI dark command-centre dashboard showing the intelligence network, workspace statistics, candidate pipeline, and Probe Penguin companion" width="100%">
 
 </div>
 
 ---
+
+## Product preview
+
+<p align="center"><img src="assets/probe-ai-dashboard.webp" alt="Probe AI dashboard and intelligence network" width="100%"></p>
+
+<p align="center"><sub>Probe AI command centre · candidate workspace · live intelligence network · Probe Penguin</sub></p>
 
 ## The interview problem
 
@@ -252,6 +258,111 @@ The Docker image pins Python 3.11 and installs Git. Build it with `docker build 
 | `heuristics.py` | Centralizes the answer, claim, bulk-history, and timing thresholds used by the core |
 | `gitio.py` | Runs Git with a controlled environment; candidate code is never executed |
 | `webapp.py`, `github_public.py` | Serves the local UI and performs optional public repository lookups |
+
+## End-to-end workflow maps
+
+### Candidate preparation and evidence collection
+
+```mermaid
+flowchart TD
+  A[Create candidate profile] --> B[Add resume text]
+  B --> C[Add role description]
+  C --> D[Select local repository]
+  D --> E[Optional build or test output]
+  E --> F[Prepare interview]
+  F --> G[Parse resume and role requirements]
+  G --> H[Inspect tracked repository files and Git history]
+  H --> I[Validate source citations]
+  I --> J[Evidence brief]
+  J --> K{Evidence status}
+  K -->|Source found| L[Review cited finding]
+  K -->|No source found| M[Mark unverified]
+  L --> N[Interviewer reviews context]
+  M --> N
+```
+
+### Question planning and live interview
+
+```mermaid
+flowchart TD
+  A[Evidence brief and role requirements] --> B[Deterministic question planner]
+  B --> C[Ownership and contribution]
+  B --> D[Technical understanding]
+  B --> E[Design reasoning]
+  B --> F[Role fit]
+  C --> G[Interviewer reviews suggestion]
+  D --> G
+  E --> G
+  F --> G
+  G --> H{Use this question?}
+  H -->|Edit or replace| I[Interviewer enters exact question]
+  H -->|Accept| J[Store exact question asked]
+  I --> J
+  J --> K[Candidate responds]
+  K --> L[Typed or browser speech text]
+  L --> M[Interviewer reviews transcript]
+  M --> N[Save answer and citation]
+  N --> O[Deterministic provisional signal]
+  O --> P{Continue?}
+  P -->|Yes| B
+  P -->|No| Q[Review interview report]
+```
+
+### Evaluation, reporting, and candidate comparison
+
+```mermaid
+flowchart TD
+  A[Saved candidate session] --> B[Evidence brief]
+  A --> C[Questions and answers]
+  A --> D[Interviewer notes]
+  B --> E[Report builder]
+  C --> E
+  D --> E
+  E --> F[Evidence-linked findings]
+  E --> G[Provisional answer signals]
+  E --> H[Unverified claims and limitations]
+  F --> I[Saved report]
+  G --> I
+  H --> I
+  I --> J[SQLite workspace]
+  I --> K[Download JSON]
+  J --> L[Candidate history]
+  L --> M[Compare candidates for same role]
+  M --> N[Side-by-side review]
+  N --> O[Human interviewer decision]
+```
+
+### Runtime data and trust boundaries
+
+```mermaid
+flowchart LR
+  subgraph Browser[Browser]
+    UI[Dashboard and interview room]
+    Speech[Optional browser speech input]
+    Capture[Consent-gated local recording]
+  end
+  subgraph Local[Local Python process]
+    API[Loopback HTTP API]
+    Core[Deterministic interview core]
+    Mem[In-memory active session]
+    DB[(SQLite saved sessions and reports)]
+    Temp[Temporary input files]
+  end
+  Repo[Read-only local Git checkout]
+  Public[Optional GitHub public API]
+  UI <-->|Local JSON requests| API
+  Speech --> UI
+  Capture --> UI
+  API --> Core
+  API --> Mem
+  API --> DB
+  API --> Temp
+  Core --> Repo
+  API -. repository metadata only .-> Public
+  Mem --> Core
+```
+
+**Reading the diagrams:** the current runtime is local-first and deterministic. The flowcharts describe implemented paths and their boundaries; they do not imply an LLM provider, semantic answer model, remote video-call service, or automatic hiring decision.
 
 ## Limits that matter
 
