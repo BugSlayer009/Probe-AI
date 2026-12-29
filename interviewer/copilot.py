@@ -78,6 +78,9 @@ class Copilot(object):
                     text += " Relevant output: " + details
                 if diagnosis["evidence"]:
                     statements.append({"text": text, "evidence": diagnosis["evidence"]})
+            relevance, relevance_evidence = self._relevance(project)
+            if relevance_evidence:
+                statements.append({"text": relevance, "evidence": relevance_evidence})
             if project.get("from_repo_only"):
                 overview = "A repository that no project on the resume points to."
             elif repo:
@@ -88,7 +91,7 @@ class Copilot(object):
                 "name": project["name"] or "(unnamed project)",
                 "repo": repo,
                 "overview": overview,
-                "relevance": self._relevance(project),
+                "relevance": relevance,
                 "build_status": result["status"] if result is not None else "unknown",
                 "claims": claims,
                 "statements": statements,
@@ -124,10 +127,33 @@ class Copilot(object):
             return []
 
     def _relevance(self, project):
-        """Explain job overlap without treating project names as proof of skill."""
-        project_terms = set(t.lower() for t in project.get("name", "").split() if len(t) > 2)
-        matches = sum(1 for req in self.requirements if project_terms & set(t.lower() for t in req["text"].split()))
-        return "Project name overlaps with %d job requirement(s); ask about the actual work to assess fit." % matches
+        """Use repository-line overlap as a question cue, never as a skill verdict."""
+        repo = project.get("repo")
+        if not repo or repo not in self.cite._repos:
+            return "No matched repository; project relevance is not assessed from source code.", []
+        matched, evidence = [], []
+        for requirement in self.requirements:
+            requirement_evidence = self._requirement_source_evidence(repo, requirement["text"])
+            if requirement_evidence:
+                matched.append(requirement)
+                evidence.extend(requirement_evidence)
+        unique, seen = [], set()
+        for item in evidence:
+            key = (item["repo"], item["path"], item["start_line"], item["end_line"])
+            if key not in seen:
+                seen.add(key)
+                unique.append(item)
+        if matched:
+            must = sum(1 for item in matched if item.get("kind") == "must")
+            nice = len(matched) - must
+            text = ("Tracked source lines overlap with %d must-have and %d nice-to-have job requirement(s); "
+                    "this is a question-planning cue, not proof of skill." % (must, nice))
+            return text, unique[:3]
+        return ("No direct tracked-source keyword overlap was found; this does not show the project lacks a skill."), []
+
+    def _requirement_source_evidence(self, repo, text):
+        """Return only real code-line citations overlapping one job requirement."""
+        return check_answer(repo, text, self.cite)
 
     def _make_questions(self):
         ownership = []
