@@ -2,7 +2,7 @@
 
 ## Latest local checks
 
-- Unit suite: **65 passed**, **0 failed** with Python 3.15.0a7 on Windows 11.
+- Unit suite: **66 passed**, **0 failed** with Python 3.15.0a7 on Windows 11.
 - Harness: all **six starter-kit candidates** in **copilot and ai_only** mode after follow-up and relevance changes: **12/12 exit 0**, no validator problems, no warnings.
 - Ranking: all six reports built against the same ranking job description; harness exit 0 and every candidate appeared once. After must-have prioritization, all six placeholder reports remain Inconclusive and show 0/4 must-have items assessed with evidence. This confirms formatting and deterministic order, not hiring accuracy.
 - Reproducibility: all six starter-kit candidates in both modes were rerun twice; **12/12** repro checks produced identical brief, suggestions, feedback, notes and report.
@@ -35,6 +35,7 @@ No local language model is loaded, so VRAM use is 0 MB. Docker was not available
 - Malformed ranking records are ignored deterministically; a regression test reproduces the prior crash and confirms shuffled rows yield the same output. All six build-guide `cite_*` operation names are exercised against real resume, JD, build, answer, code, and main-branch commit sources.
 - Candidate ranking gives evidence-backed must-have coverage tie priority among equal verdicts and then uses disclosed weighted points; a regression test verifies must-have evidence beats a higher nice-to-have level.
 - Project relevance uses repository-line overlap and attaches source citations; it is explicitly described as a question-planning cue and does not claim skills from keywords.
+- Answer facts are now matched against tracked implementation files, excluding README/Markdown-only text; a regression test confirms that README prose alone cannot ground an answer.
 - Metamorphic source-matching checks cover case/order/filler changes and a small spelling error. They do not establish semantic accuracy or multilingual equivalence.
 
 ## Not covered
