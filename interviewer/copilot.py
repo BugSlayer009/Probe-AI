@@ -33,6 +33,7 @@ class Copilot(object):
         self._last_suggested = None
         self._repo_attribution = {}
         self._claim_anchors = {}
+        self._followup_questions = set()
 
     # ------------------------------------------------------------------ start
     def start(self, resume, repos, job_description, build_results, mode):
@@ -204,6 +205,7 @@ class Copilot(object):
     def asked(self, question):
         meta = dict(self._last_suggested or {"area": "understanding", "level": 1, "project": None, "requirement": None})
         meta["question"] = one_line(question)
+        meta["is_followup"] = meta["question"].casefold() in self._followup_questions
         suggested = one_line((self._last_suggested or {}).get("question", "")).lower()
         actual = meta["question"].lower()
         if actual != suggested:
@@ -287,6 +289,7 @@ class Copilot(object):
         followup = (meta.get("area", "understanding"), 1, meta.get("project"), question,
                     "Follow up on the previous response before moving to the next coverage area.",
                     meta.get("requirement"), list(meta.get("evidence", [])))
+        self._followup_questions.add(question.casefold())
         if self.turn < len(self._questions):
             self._questions.insert(self.turn, followup)
             if len(self._questions) > MAX_QUESTIONS:
