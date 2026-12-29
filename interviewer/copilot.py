@@ -270,7 +270,29 @@ class Copilot(object):
         result = {"assessment": assessment, "follow_up": follow_up}
         if evidence:
             result["evidence"] = evidence
+        if follow_up and not meta.get("is_followup"):
+            self._queue_followup(meta, follow_up)
         return result
+
+    def _queue_followup(self, meta, question):
+        """Place one evidence-anchored follow-up before the next planned question."""
+        question = one_line(question)
+        if (not question or self.turn >= MAX_QUESTIONS or not meta.get("evidence")
+                or not (meta.get("project") or meta.get("requirement"))):
+            return
+        already_asked = {item.get("question", "").casefold() for item in self._asked.values()}
+        queued = {item[3].casefold() for item in self._questions}
+        if question.casefold() in already_asked or question.casefold() in queued:
+            return
+        followup = (meta.get("area", "understanding"), 1, meta.get("project"), question,
+                    "Follow up on the previous response before moving to the next coverage area.",
+                    meta.get("requirement"), list(meta.get("evidence", [])))
+        if self.turn < len(self._questions):
+            self._questions.insert(self.turn, followup)
+            if len(self._questions) > MAX_QUESTIONS:
+                self._questions.pop()
+        elif len(self._questions) < MAX_QUESTIONS:
+            self._questions.append(followup)
 
     def _answer_repository_evidence(self, text, meta):
         """Return real source citations whose tracked text overlaps the answer."""
