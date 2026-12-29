@@ -190,6 +190,27 @@ class Cite(object):
         return {"type": "commit", "repo": repo, "commit": full}
 
 
+    # Exact build-guide operation names. Keep the shorter methods above for
+    # existing internal callers; both paths share the same verification logic.
+    def cite_resume(self, quote):
+        return self.resume(quote)
+
+    def cite_jd(self, quote):
+        return self.job_description(quote)
+
+    def cite_build(self, repo, quote):
+        return self.build(repo, quote)
+
+    def cite_code(self, repo, path, needle):
+        return self.code(repo, path, needle=needle)
+
+    def cite_commit(self, repo, sha):
+        return self.commit(repo, sha)
+
+    def cite_answer(self, turn, quote):
+        return self.answer(turn, quote)
+
+
 def keep(*evidence):
     """Drop the None entries: keep(cite.resume(a), cite.code(...)) -> list of verified evidence."""
     return [e for e in evidence if e is not None]
