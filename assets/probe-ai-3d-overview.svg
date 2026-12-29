@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Probe AI three-dimensional workspace overview</title>
+<desc id="d">A crisp isometric 3D illustration of the Probe AI interview workspace, showing the central intelligence network, candidate panel, evidence panel, interview panel and Probe Penguin assistant.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#061521"/><stop offset=".55" stop-color="#0b2635"/><stop offset="1" stop-color="#071722"/></linearGradient>
+ <linearGradient id="top" x2="0" y2="1"><stop stop-color="#19485a"/><stop offset="1" stop-color="#0c2c3c"/></linearGradient>
+ <linearGradient id="front" x2="0" y2="1"><stop stop-color="#103447"/><stop offset="1" stop-color="#071c29"/></linearGradient>
+ <linearGradient id="teal" x2="1" y2="1"><stop stop-color="#1ee0c1"/><stop offset="1" stop-color="#087b82"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="18"/><feOffset dy="18"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#2a7580" stroke-opacity=".18"/></pattern>
+</defs>
+<rect width="1600" height="900" rx="34" fill="url(#bg)"/><rect width="1600" height="900" rx="34" fill="url(#grid)"/>
+<text x="82" y="94" fill="#50e4d1" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="5">PROBE AI · INTERVIEW INTELLIGENCE</text>
+<text x="82" y="148" fill="#eefaff" font-family="Inter,Arial,sans-serif" font-size="42" font-weight="750">A 3D command centre for evidence-led interviews</text>
+<text x="84" y="188" fill="#9dc4d0" font-family="Inter,Arial,sans-serif" font-size="19">A visual map of the workspace — from candidate context to reviewable findings.</text>
+<!-- perspective ground -->
+<path d="M180 690L830 350L1450 660L800 830Z" fill="#0a2635" stroke="#1c5968" stroke-width="2" opacity=".75"/>
+<!-- left floating panel -->
+<g filter="url(#shadow)">
+ <path d="M130 320L430 165L665 285L365 442Z" fill="url(#top)" stroke="#2a8290" stroke-width="2"/>
+ <path d="M130 320L365 442L365 610L130 488Z" fill="url(#front)" stroke="#20576a" stroke-width="2"/>
+ <path d="M365 442L665 285L665 452L365 610Z" fill="#092331" stroke="#20576a" stroke-width="2"/>
+ <text x="190" y="312" fill="#53e3d1" font-family="Arial" font-size="19" font-weight="700">CANDIDATE CONTEXT</text>
+ <text x="190" y="350" fill="#e9f8fb" font-family="Arial" font-size="27" font-weight="700">Resume + role</text>
+ <text x="190" y="383" fill="#9bc5d0" font-family="Arial" font-size="17">Profile · requirements · notes</text>
+ <g fill="#35cbbb"><rect x="190" y="415" width="110" height="9" rx="4"/><rect x="190" y="440" width="165" height="9" rx="4"/><rect x="190" y="465" width="132" height="9" rx="4"/></g>
+</g>
+<!-- right panel -->
+<g filter="url(#shadow)">
+ <path d="M970 286L1250 142L1480 260L1200 406Z" fill="url(#top)" stroke="#2a8290" stroke-width="2"/>
+ <path d="M970 286L1200 406L1200 585L970 465Z" fill="url(#front)" stroke="#20576a" stroke-width="2"/>
+ <path d="M1200 406L1480 260L1480 440L1200 585Z" fill="#092331" stroke="#20576a" stroke-width="2"/>
+ <text x="1030" y="276" fill="#53e3d1" font-family="Arial" font-size="19" font-weight="700">EVIDENCE REVIEW</text>
+ <text x="1030" y="315" fill="#e9f8fb" font-family="Arial" font-size="27" font-weight="700">Source-linked findings</text>
+ <text x="1030" y="348" fill="#9bc5d0" font-family="Arial" font-size="17">Repository · claims · citations</text>
+ <g fill="none" stroke="#3dd5c4" stroke-width="4"><circle cx="1070" cy="405" r="17"/><path d="M1060 405l8 8 15-19"/></g>
+ <path d="M1110 400h215M1110 425h155M1110 450h185" stroke="#5aa5ad" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+</g>
+<!-- central raised network -->
+<g filter="url(#shadow)">
+ <path d="M480 455L800 290L1120 455L800 620Z" fill="#0b3342" stroke="#2ca6a5" stroke-width="3"/>
+ <path d="M480 455L800 620L800 730L480 565Z" fill="#0a2635" stroke="#236879" stroke-width="2"/>
+ <path d="M800 620L1120 455L1120 565L800 730Z" fill="#071e2c" stroke="#236879" stroke-width="2"/>
+ <ellipse cx="800" cy="465" rx="155" ry="82" fill="#0d4651" stroke="#3fe2d0" stroke-width="3" filter="url(#glow)"/>
+ <ellipse cx="800" cy="465" rx="128" ry="65" fill="none" stroke="#52e8d6" stroke-width="2" opacity=".65"/>
+ <circle cx="800" cy="440" r="35" fill="url(#teal)" stroke="#a3fff0" stroke-width="2"/>
+ <text x="800" y="453" text-anchor="middle" font-family="Arial" font-size="34" font-weight="700" fill="#04242d">P</text>
+ <text x="800" y="510" text-anchor="middle" font-family="Arial" font-size="23" font-weight="700" fill="#f0ffff">PROBE AI</text>
+ <text x="800" y="540" text-anchor="middle" font-family="Arial" font-size="15" fill="#a6d7dc">Evidence engine</text>
+</g>
+<!-- animated signal traces -->
+<g fill="none" stroke="#35cbbb" stroke-width="3" stroke-dasharray="8 13" opacity=".8">
+ <path id="a" d="M800 465L520 330"/><path id="b" d="M800 465L1120 310"/><path id="c" d="M800 465L510 535"/><path id="e" d="M800 465L1090 535"/>
+</g>
+<g fill="#83fff0" filter="url(#glow)">
+ <circle r="8"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#a"/></animateMotion></circle>
+ <circle r="8"><animateMotion dur="3.2s" begin=".5s" repeatCount="indefinite"><mpath href="#b"/></animateMotion></circle>
+ <circle r="8"><animateMotion dur="3s" begin=".9s" repeatCount="indefinite"><mpath href="#c"/></animateMotion></circle>
+ <circle r="8"><animateMotion dur="3.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#e"/></animateMotion></circle>
+</g>
+<!-- penguin badge -->
+<g transform="translate(1320 570)" filter="url(#shadow)">
+ <ellipse cx="0" cy="0" rx="78" ry="96" fill="#092532" stroke="#35cbbb" stroke-width="3"/>
+ <ellipse cx="0" cy="18" rx="49" ry="63" fill="#e9faff"/>
+ <ellipse cx="0" cy="-32" rx="38" ry="31" fill="#dff5f7"/>
+ <circle cx="-13" cy="-34" r="5" fill="#102b39"/><circle cx="13" cy="-34" r="5" fill="#102b39"/>
+ <path d="M-10 -20L10 -20L0 -8Z" fill="#f4b94d"/>
+ <path d="M-47 87q-20 18-35-3M47 87q20 18 35-3" fill="none" stroke="#20c6b6" stroke-width="13" stroke-linecap="round"/>
+ <text x="0" y="34" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#0a9c91">P</text>
+</g>
+<text x="800" y="820" text-anchor="middle" font-family="Arial" font-size="16" fill="#8bbac5">Candidate context  ·  Evidence review  ·  Interview flow  ·  Human-reviewed reports</text>
+</svg>
