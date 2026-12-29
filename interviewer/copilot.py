@@ -396,6 +396,9 @@ class Copilot(object):
 
     # ------------------------------------------------------------------- rank
     def rank(self, job_description, reports):
+        jd_text = read_text(job_description.get("path")) if isinstance(job_description, dict) else ""
+        must_have = {one_line(item["text"]).casefold() for item in parse_requirements(jd_text)
+                     if item.get("kind") == "must"}
         rows = {}
         if not isinstance(reports, (list, tuple)):
             reports = []
@@ -418,21 +421,29 @@ class Copilot(object):
                 if isinstance(area, dict) and self._valid_rank_level(area.get("level")) and area.get("evidence"):
                     points += H.RANK_POINTS_SKILL * int(area["level"])
             job_fit = report.get("job_fit", [])
+            covered_must = set()
             for fit in job_fit if isinstance(job_fit, (list, tuple)) else []:
                 if isinstance(fit, dict) and self._valid_rank_level(fit.get("level")) and fit.get("evidence"):
                     points += H.RANK_POINTS_JOB_FIT * int(fit["level"])
+                    requirement = one_line(fit.get("requirement", "")).casefold()
+                    if requirement in must_have:
+                        covered_must.add(requirement)
+                        points += H.RANK_POINTS_MUST_HAVE * int(fit["level"])
             verdict = report.get("verdict") if report.get("verdict") in ("Author", "Not Author") else "Inconclusive"
             order = {"Author": 0, "Inconclusive": 1, "Not Author": 2}[verdict]
             # Resolve duplicate IDs deterministically instead of depending on input order.
             previous = rows.get(candidate)
-            value = (order, points, verdict)
-            if previous is None or value < previous:
+            value = (order, -len(covered_must), points, verdict)
+            if previous is None or value[:3] < previous[:3]:
                 rows[candidate] = value
-        ordered = sorted(rows.items(), key=lambda pair: (pair[1][0], -pair[1][1], pair[0]))
+        ordered = sorted(rows.items(), key=lambda pair: (pair[1][0], pair[1][1], -pair[1][2], pair[0]))
         return {"ranking": [{"candidate": candidate,
-                             "reason": "%s; evidence-backed score %d; stable candidate-id tie-break." % (value[2], value[1])}
+                             "reason": "%s; %d/%d must-have requirements assessed with evidence; score %d; stable candidate-id tie-break." %
+                             (value[3], -value[1], len(must_have), value[2])}
                             for candidate, value in ordered]}
 
     @staticmethod
     def _valid_rank_level(level):
         return isinstance(level, int) and not isinstance(level, bool) and 1 <= level <= 4
+
+
