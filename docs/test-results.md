@@ -4,7 +4,7 @@
 
 - Unit suite: **61 passed**, **0 failed** with Python 3.15.0a7 on Windows 11.
 - Harness: all **six starter-kit candidates** in **copilot and ai_only** mode: **12/12 exit 0**, no validator problems, no warnings.
-- Ranking: all six reports built against the same ranking job description; harness exit 0 and every candidate appeared once. The demo script uses placeholder answers, so all six reports were Inconclusive. This confirms formatting and ordering behavior, not hiring accuracy.
+- Ranking: all six reports built against the same ranking job description; harness exit 0 and every candidate appeared once. After must-have prioritization, all six placeholder reports remain Inconclusive and show 0/4 must-have items assessed with evidence. This confirms formatting and deterministic order, not hiring accuracy.
 - Reproducibility: two class-mode runs for candidate 01 produced identical brief, suggestions, feedback, notes, and report; exit 0.
 - Root class entry: `entry.py:Copilot` candidate-01 run passed the harness.
 - JSON-lines: an empty report-ranking request produced one JSON reply line and exited cleanly at EOF.
