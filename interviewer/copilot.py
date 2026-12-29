@@ -397,22 +397,29 @@ class Copilot(object):
     # ------------------------------------------------------------------- rank
     def rank(self, job_description, reports):
         rows = {}
+        if not isinstance(reports, (list, tuple)):
+            reports = []
         for item in reports:
+            if not isinstance(item, dict):
+                continue
             candidate = str(item.get("candidate", ""))
             report = item.get("report") if isinstance(item.get("report"), dict) else {}
             if not candidate:
                 continue
             points = 0
-            if report.get("verdict") == "Author" and report.get("evidence"):
+            if report.get("verdict") == "Author" and isinstance(report.get("evidence"), list) and report["evidence"]:
                 points += H.RANK_POINTS_OVERALL
-            for project in report.get("projects", []):
+            projects = report.get("projects", [])
+            for project in projects if isinstance(projects, (list, tuple)) else []:
                 if isinstance(project, dict) and project.get("verdict") == "Author" and project.get("evidence"):
                     points += H.RANK_POINTS_PROJECT
-            for area in (report.get("skills", {}) or {}).values():
-                if isinstance(area, dict) and area.get("level") and area.get("evidence"):
+            skills = report.get("skills", {})
+            for area in skills.values() if isinstance(skills, dict) else []:
+                if isinstance(area, dict) and self._valid_rank_level(area.get("level")) and area.get("evidence"):
                     points += H.RANK_POINTS_SKILL * int(area["level"])
-            for fit in report.get("job_fit", []):
-                if isinstance(fit, dict) and fit.get("level") and fit.get("evidence"):
+            job_fit = report.get("job_fit", [])
+            for fit in job_fit if isinstance(job_fit, (list, tuple)) else []:
+                if isinstance(fit, dict) and self._valid_rank_level(fit.get("level")) and fit.get("evidence"):
                     points += H.RANK_POINTS_JOB_FIT * int(fit["level"])
             verdict = report.get("verdict") if report.get("verdict") in ("Author", "Not Author") else "Inconclusive"
             order = {"Author": 0, "Inconclusive": 1, "Not Author": 2}[verdict]
@@ -426,3 +433,6 @@ class Copilot(object):
                              "reason": "%s; evidence-backed score %d; stable candidate-id tie-break." % (value[2], value[1])}
                             for candidate, value in ordered]}
 
+    @staticmethod
+    def _valid_rank_level(level):
+        return isinstance(level, int) and not isinstance(level, bool) and 1 <= level <= 4
