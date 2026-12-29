@@ -24,7 +24,10 @@ def make_start(mode="copilot"):
         paths[name] = os.path.join(folder, name)
         with open(paths[name], "w", encoding="utf-8") as handle:
             handle.write(text)
-    repo, _sha = make_repo({"README.md": "# demo\n- [ ] Demo Redis cache\n"})
+    repo, _sha = make_repo({
+        "README.md": "# demo\n- [ ] Demo Redis cache\n",
+        "src/app.py": "def demo_redis_cache_function(): return values\n",
+    })
     return {
         "resume": {"pdf_path": os.path.join(folder, "resume.pdf"), "text_path": paths["resume.txt"]},
         "repos": [{"name": "demo-app", "url": "https://forge.example/ada/demo-app", "path": repo}],
