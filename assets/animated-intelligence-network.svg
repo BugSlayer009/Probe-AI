@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="560" viewBox="0 0 1440 560" role="img" aria-labelledby="title desc">
+<title id="title">Probe AI animated intelligence network</title>
+<desc id="desc">Animated signal dots travel between evidence preparation, question planning, skill mapping, live interview, project investigation, answer analysis and final reporting.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071925"/><stop offset="1" stop-color="#102d3c"/></linearGradient>
+ <linearGradient id="edge" x2="1"><stop stop-color="#1d7f86"/><stop offset="1" stop-color="#39e2d0"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#38cfc4"/></marker>
+</defs>
+<rect width="1440" height="560" rx="26" fill="url(#bg)"/>
+<text x="58" y="58" fill="#59e5d5" font-family="Arial" font-size="17" font-weight="700" letter-spacing="3">PROBE AI · LIVE INTELLIGENCE NETWORK</text>
+<text x="58" y="94" fill="#e8f7fa" font-family="Arial" font-size="29" font-weight="700">Evidence flows into a reviewable interview</text>
+<g fill="none" stroke="#267b83" stroke-width="2" stroke-dasharray="5 9" opacity=".85">
+ <path id="p1" d="M720 280 C570 205 420 170 250 180"/><path id="p2" d="M720 280 C870 205 1020 170 1190 180"/>
+ <path id="p3" d="M720 280 C570 280 420 280 250 280"/><path id="p4" d="M720 280 C870 280 1020 280 1190 280"/>
+ <path id="p5" d="M720 280 C570 355 420 395 250 400"/><path id="p6" d="M720 280 C870 355 1020 395 1190 400"/>
+</g>
+<g fill="#0d2937" stroke="#236b78" stroke-width="2">
+ <rect x="90" y="135" width="320" height="88" rx="16"/><rect x="1030" y="135" width="320" height="88" rx="16"/>
+ <rect x="90" y="236" width="320" height="88" rx="16"/><rect x="1030" y="236" width="320" height="88" rx="16"/>
+ <rect x="90" y="356" width="320" height="88" rx="16"/><rect x="1030" y="356" width="320" height="88" rx="16"/>
+</g>
+<g font-family="Arial" fill="#e7f7fa">
+ <g font-size="20" font-weight="700"><text x="125" y="173">Resume intelligence</text><text x="1065" y="173">Question plan</text><text x="125" y="274">Skill mapping</text><text x="1065" y="274">Live interview</text><text x="125" y="394">Project investigation</text><text x="1065" y="394">Answer analysis</text></g>
+ <g font-size="14" fill="#9fc4cf"><text x="125" y="198">Prepare candidate context</text><text x="1065" y="198">Evidence-led prompts</text><text x="125" y="299">Role requirements</text><text x="1065" y="299">Transcript and notes</text><text x="125" y="419">Repository and Git history</text><text x="1065" y="419">Reviewable findings</text></g>
+</g>
+<circle cx="720" cy="280" r="105" fill="#0b3340" stroke="#36d5c8" stroke-width="3" filter="url(#glow)"/>
+<circle cx="720" cy="280" r="120" fill="none" stroke="#2c9d9a" stroke-width="2" opacity=".5"><animate attributeName="r" values="112;128;112" dur="3s" repeatCount="indefinite"/></circle>
+<circle cx="720" cy="280" r="90" fill="none" stroke="#5df0dc" stroke-width="2" opacity=".35"><animate attributeName="opacity" values=".2;.8;.2" dur="2.5s" repeatCount="indefinite"/></circle>
+<text x="720" y="270" text-anchor="middle" font-family="Arial" font-size="38" font-weight="700" fill="#55e5d3">P</text>
+<text x="720" y="304" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#eafafa">PROBE AI</text>
+<text x="720" y="330" text-anchor="middle" font-family="Arial" font-size="13" fill="#a6d2d6">Evidence engine</text>
+<g fill="#6affeb" filter="url(#glow)">
+ <circle r="7"><animateMotion dur="3.1s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+ <circle r="7"><animateMotion dur="3.5s" begin=".5s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+ <circle r="7"><animateMotion dur="2.9s" begin=".8s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+ <circle r="7"><animateMotion dur="3.3s" begin="1.1s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+ <circle r="7"><animateMotion dur="3.7s" begin=".3s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+ <circle r="7"><animateMotion dur="3.2s" begin="1.4s" repeatCount="indefinite"><mpath href="#p6"/></animateMotion></circle>
+</g>
+<text x="720" y="510" text-anchor="middle" font-family="Arial" font-size="14" fill="#89b8c2">Animated signal paths · source-linked findings · human-reviewed decisions</text>
+</svg>
