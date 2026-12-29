@@ -4,9 +4,9 @@ This snapshot was generated from the Python source tree with the standard-librar
 
 ## Counts
 
-- Python files inspected: 33.
-- Function definitions: 187 total; 110 outside `tests/` (including the two developer tools) and 77 in test files.
-- Test functions: 63. The current unit suite executes all 63.
+- Python files inspected: 34.
+- Function definitions: 190 total; 111 outside `tests/` (including the two developer tools) and 79 in test files.
+- Test functions: 65. The current unit suite executes all 65.
 - Required public harness methods: 7, all present on `interviewer.copilot.Copilot`.
 - API routes present: 12.
 - Browser-level frontend controls tested automatically: 0.
@@ -17,7 +17,7 @@ These counts are source inventory counts, not proof that every definition is com
 
 | File | Definitions | Definitions found | Purpose and direct dependencies | Test evidence and gaps |
 | --- | ---: | --- | --- | --- |
-| `interviewer/copilot.py` | 16 | `__init__`, `_reset`, `start`, `_fact_statements`, `_relevance`, `_make_questions`, `suggest`, `asked`, `record`, `_answer_repository_evidence`, `_answer_level`, `_queue_followup`, `notes`, `report`, `rank`, `_valid_rank_level` | Seven-method state machine; composes resume, claims, Git facts, build diagnosis, citations, requirements, and heuristics. | Baseline + harness tests pass. A bounded anchored follow-up is queued after an unclear or empty answer; full coverage planning, contradiction/evasive-answer detection, and broader answer evaluation remain missing. |
+| `interviewer/copilot.py` | 17 | `__init__`, `_reset`, `start`, `_fact_statements`, `_relevance`, `_make_questions`, `suggest`, `asked`, `record`, `_answer_repository_evidence`, `_answer_level`, `_queue_followup`, `_requirement_source_evidence`, `notes`, `report`, `rank`, `_valid_rank_level` | Seven-method state machine; composes resume, claims, Git facts, build diagnosis, citations, requirements, and heuristics. | Baseline + harness tests pass. A bounded anchored follow-up is queued after an unclear or empty answer; full coverage planning, contradiction/evasive-answer detection, and broader answer evaluation remain missing. |
 | `interviewer/cite.py` | 21 | `path_problem`, `_is_int`, `keep`, `Cite.__init__`, `Cite.from_start`, `Cite.resume`, `Cite.job_description`, `Cite.build`, `Cite.build_first`, `Cite.add_answer`, `Cite.answer`, `Cite.file_lines`, `Cite._read_lines`, `Cite.code`, `Cite.commit`, `Cite.cite_resume`, `Cite.cite_jd`, `Cite.cite_build`, `Cite.cite_code`, `Cite.cite_commit`, `Cite.cite_answer` | Source validation for resume, role, build, answer, code, and commit evidence; uses `gitio.git`. | Citation unit tests pass. All six build-guide `cite_*` method names are present and tested; aliases delegate to the same source validators. |
 | `interviewer/claims.py` | 5 | `_terms`, `check_claim`, `check_answer`, `_term_similarity`, `_tracked_text_paths` | Conservative tracked-text checks and answer-to-source matching; calls `Cite` and shared heuristics. | Tests cover explicit unchecked TODO, source wins over TODO, unverifiable absence, and a small spelling error. Claim-type-specific checks are incomplete. |
 | `interviewer/repofacts.py` | 8 | `_text`, `commit_log`, `_days`, `blame_shares`, `repo_facts`, `_tokens`, `match_identity`, `candidate_share` | Git history, author identity, surviving-line shares, dates, and process markers. | History and provenance tests pass. No full per-file ownership report or all requested content facts. |
